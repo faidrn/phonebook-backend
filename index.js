@@ -1,9 +1,12 @@
 const express = require('express')
 const morgan = require('morgan')
+const cors = require('cors')
 
 const app = express()
 
 app.use(express.json())
+
+app.use(cors())
 
 morgan.token('body', (request) => {
     return request.method ==='POST' ? JSON.stringify(request.body) : ''
@@ -70,7 +73,7 @@ app.delete('/api/persons/:id', (request, response) => {
 })
 
 const generateId = () => {
-    const newId = Math.random() * 1_000_000_000
+    const newId = Math.floor(Math.random() * 1_000_000_000)
     
     return newId
 }
@@ -107,7 +110,7 @@ app.post('/api/persons', (request, response) => {
 })
 
 
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`)
 })
